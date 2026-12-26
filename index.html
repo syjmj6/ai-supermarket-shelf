@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Workflow Shelf / AI工具货架</title>
+<meta name="description" content="Ready-made AI workflows installed for you: audits, WordPress care, WhatsApp AI, n8n templates, private knowledge base.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f1e3a;color:#eef2f8}
+header{padding:48px 20px 8px;text-align:center}h1{margin:0 0 10px;font-size:34px}.sub{color:#b9c6dd;max-width:720px;margin:auto;line-height:1.6}
+.toggle{margin:20px}.toggle button{background:#f5c518;border:0;padding:10px 22px;border-radius:999px;font-weight:700;cursor:pointer;margin:0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1080px;margin:auto;padding:20px}
+.card{background:#16294d;border:1px solid #29406b;border-radius:16px;padding:22px}.card.featured{border-color:#f5c518}
+.price{color:#f5c518;font-size:22px;font-weight:800;margin-top:10px}
+.card p{color:#c7d2e6;line-height:1.6}.card .note{color:#93a5c4;font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:#223a66;padding:4px 10px;border-radius:999px;font-size:12px;margin-right:6px}
+.tag.hot{background:#f5c518;color:#0f1e3a;font-weight:700}
+.buy{display:inline-block;margin-top:12px;background:#f5c518;color:#0f1e3a;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px}
+.cta{max-width:1080px;margin:6px auto;padding:8px 20px;text-align:center}
+.cta .box{background:#16294d;border:1px solid #f5c518;border-radius:16px;padding:22px;line-height:1.7}
+.cta a{color:#f5c518;font-weight:700}
+footer{text-align:center;color:#93a5c4;padding:30px 20px 44px;line-height:1.8;max-width:900px;margin:auto;font-size:14px}
+</style></head><body>
+<header>
+<h1 data-en="Ready-made AI workflows — installed for you" data-zh="调好的AI工具箱 — 帮你装好交付">Ready-made AI workflows — installed for you</h1>
+<p class="sub" data-en="For web agencies and small businesses. Templates, done-for-you setup, and monthly care. 15 years of PHP &amp; WordPress experience." data-zh="面向建站机构与小商家：模板、代搭建、月维护。15年PHP与WordPress经验。国内当前以企业知识库试点为主，其余服务先咨询评估。">For web agencies and small businesses.</p>
+<div class="toggle"><button onclick="setLang('en')">English</button><button onclick="setLang('zh')">中文</button></div>
+</header>
+<main class="grid" id="grid"></main>
+<section class="cta"><div class="box">
+<span data-en="Start with a free mini audit — DM &quot;SHELF&quot; on Instagram or reply to our email with your website URL. No password needed." data-zh="国内知识库免费演示：微信私信「知识库」，带3份脱敏文档即可现场提问。"></span><br>
+<a href="https://www.instagram.com/hengxunwl/" target="_blank" rel="noopener" data-en="Instagram: @hengxunwl — DM &quot;SHELF&quot;" data-zh="Instagram：@hengxunwl（国外服务私信 SHELF）">Instagram: @hengxunwl</a>
+</div></section>
+<footer>
+<span data-en="Free mini audit: send your website URL only — no password needed. Platform, AI, server and messaging fees are paid by the client on their own accounts. WhatsApp via official Business API only; we never take over personal accounts." data-zh="免费mini审计：只要网址，不要密码。平台、AI、服务器与消息费用由客户用自己账号支付。WhatsApp/企微只走官方API，不接管个人号。"></span><br>
+<span data-en="Open-source based: automation templates are original files for your own n8n instance; knowledge-base deployments are single-client installs (Dify/FastGPT) with upstream license notices and logos retained. No multi-tenant resale." data-zh="开源底座说明：自动化模板为自创文件、导入客户自己的n8n实例；知识库为单客户独立部署（Dify/FastGPT），保留开源许可声明与LOGO，不做多租户转售。"></span><br>
+<span data-en="Payment by PayPal invoice before work starts (template pack via Gumroad). Audits in 2–3 business days; setup in 3–7 days after access is ready." data-zh="国外PayPal发票先付后开工（模板包走Gumroad）；国内知识库合同+发票、先付50%启动。审计2–3个工作日，搭建资料齐全后3–7天。"></span><br>
+<span data-en="No promise of rankings, 100/100 scores, or never being hacked. Audits are external checks; important AI answers should be confirmed by a human." data-zh="不承诺排名、满分或永不被黑；审计为外部检查，AI重要答复需人工确认。"></span>
+</footer>
+<script>
+const products=[
+{en:["Website Health & Speed Audit","External check of speed, SSL, security headers and WordPress risks. Scored report + prioritized fix list, white-label ready.","Fixes quoted separately; external check only, no login needed.","$99 · free mini audit","Agencies / SMBs",""],
+ zh:["网站健康/速度审计","外部检查速度、SSL、安全头与WordPress风险，给评分报告与优先修复清单，可白标。","修复本身另行报价；仅外部检查，不要密码。国内暂以咨询评估为主。","¥499 · 免费mini审计","机构/小商家","国内咨询评估"]},
+{en:["Legacy PHP Upgrade Audit","PHP 8.2 security fixes end Dec 31, 2026. Risk list, upgrade path and a fixed quote.","Audit fee credited toward the upgrade; upgrade itself quoted separately.","$149 · upgrade from $499","Agencies",""],
+ zh:["PHP老系统升级审计","老PHP版本停更风险审计：风险清单、升级方案与固定报价。","审计费可抵扣升级费，升级本身另行报价。国内暂以咨询评估为主。","¥999 · 升级¥3,999起","机构/企业","国内咨询评估"]},
+{en:["WordPress Care Plan","Monitoring, updates, backups and a monthly report, per site. Essential: daily monitoring, monthly backup, core updates, 30 min fixes. Business: weekly backup, plugin/theme updates, hardening check, 1 hr fixes, hack cleanup 50% off. Premium: daily backup, speed check, 2 hr fixes, free hack cleanup (2/yr). White-label available.","Hack cleanup (outside Premium) and major changes quoted separately; hosting, domain and paid plugin licenses are yours. Cancel anytime.","$39/$69/$99 per site/month","Agencies / SMBs",""],
+ zh:["WordPress维护月费","巡检、更新、备份、月报，按站计费。基础档：每日巡检、每月备份、核心更新、30分钟小修；进阶档：每周备份、插件/主题更新、安全加固检查、1小时小修、被黑清理5折；高级档：每日备份、速度检查、2小时小修、每年2次免费被黑清理。可白标转售。","高级档外被黑清理与大改版另行报价；主机、域名与付费插件费客户自付。随时取消。国内暂以咨询评估为主。","¥299/¥499/¥799/站/月","机构/小商家","国内咨询评估"]},
+{en:["WhatsApp AI Assistant Setup","Answers hours, prices and FAQs from your own info via the official WhatsApp Business API. Human handoff included. Scope confirmed before quote.","Platform messaging/BSP and AI fees paid by you on your own accounts; template approval timelines are set by WhatsApp. We never take over personal accounts.","From $80 + $49/mo care","Local businesses",""],
+ zh:["企微/WhatsApp AI客服搭建","按商家资料答营业时间、价格、常见问题，官方API，支持转人工。WhatsApp版如下价；企微版需先评估企业主体与认证后报价。","不含平台会话费、企微认证费与AI费用（客户自付）；模板审核时限由平台决定。不接管个人号。国内暂以咨询评估为主。","WhatsApp版¥1,999起 + ¥499/月 · 企微版评估后报价","本地商家","国内咨询评估"]},
+{en:["Automation Template Pack (n8n)","10 ready-to-import n8n workflows for leads, follow-ups and reports, with setup guide.","Runs in your own n8n instance with your accounts and keys; third-party fees are yours. Templates are for your own use, not for resale or redistribution. Setup covers 1 workflow's import and configuration.","$49 pack · $99/workflow setup","SMBs / freelancers","","https://snrtyyip.gumroad.com/l/bomzyr","Buy on Gumroad"],
+ zh:["自动化模板包（n8n）","10个可导入的n8n工作流：询盘整理、跟进提醒、报表汇总，含指南。","在客户自己的n8n实例运行，账号密钥自备、第三方费用自付；模板限自用、不可转售。代搭建含1个工作流导入配置。文件版咨询开通，国内暂以咨询评估为主。","¥199文件（咨询开通） · ¥699/个代搭建","小商家/自由职业","国内咨询评估"]},
+{en:["Private Knowledge Base","Your manuals and policies become a private Q&A assistant, single-client deployment on your own server. Documents and knowledge base stay on your server; model calls run on your own API account.","Server and model fees are yours. Scope (document volume, training, support period) confirmed before quote. Not for public-facing, medical, legal or financial advice services.","From $499 + $99/mo","Companies",""],
+ zh:["企业知识库私有化","公司文档变私有问答助手，单客户独立部署在客户服务器，文档与知识库不出客户服务器；模型调用走客户自备API账号。轻量版含≤200份文档入库、培训与30天修复，验收以双方各问10题、8成答对为准。","服务器与模型费客户自付；年维护¥800–1,200/年起。公众开放的备案由客户主体承担；不接医疗/法律/金融等高风险问答。","轻量¥1,500–4,500 · 标准¥9,800起","企业","国内试点主推"]},
+];
+let lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
+function render(){
+document.getElementById('grid').innerHTML=products.map(p=>{const a=p[lang];
+const badge=a[5]?`<span class="tag${lang==='zh'&&a[5].includes('主推')?' hot':''}">${a[5]}</span>`:'';
+const featured=(lang==='zh'&&a[5].includes('主推'))?' featured':'';
+const buy=(a[6])?`<br><a class="buy" href="${a[6]}" target="_blank" rel="noopener">${a[7]}</a>`:'';
+return `<section class="card${featured}"><span class="tag">${a[4]}</span>${badge}<h2>${a[0]}</h2><p>${a[1]}</p><p class="note">${a[2]}</p><div class="price">${a[3]}</div>${buy}</section>`}).join('');
+document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+document.documentElement.lang=lang==='zh'?'zh-CN':'en';}
+function setLang(l){lang=l;render()}render();
+</script></body></html>
