@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free WordPress Health Check — Score + Top 3 Issues</title>
+<meta name="description" content="Free external WordPress health check: speed, SSL, PHP version, outdated plugins and security signals. No password needed. Get a health score and your top 3 issues.">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#0f1e3a;color:#eef2f8;line-height:1.6}
+  a{color:#f5c518}
+  .wrap{max-width:960px;margin:auto;padding:0 20px}
+  header{padding:52px 0 10px;text-align:center}
+  .badge{display:inline-block;background:#223a66;color:#f5c518;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+  h1{font-size:38px;line-height:1.2;margin:16px 0 12px}
+  .sub{color:#b9c6dd;max-width:680px;margin:auto;font-size:17px}
+  .trust{color:#93a5c4;font-size:14px;margin-top:14px}
+  section{padding:26px 0}
+  h2{font-size:26px;margin:0 0 14px}
+  .card{background:#16294d;border:1px solid #29406b;border-radius:16px;padding:24px}
+  .card.featured{border-color:#f5c518}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .grid p,.muted{color:#c7d2e6}
+  .note{color:#93a5c4;font-size:13.5px}
+  .price{color:#f5c518;font-size:26px;font-weight:800}
+  label{display:block;font-weight:700;margin:16px 0 6px}
+  input[type=url],input[type=email],textarea{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #29406b;background:#0f1e3a;color:#eef2f8;font-size:16px;font-family:inherit}
+  input:focus,textarea:focus{outline:2px solid #f5c518;outline-offset:1px}
+  .btn{display:inline-block;background:#f5c518;color:#0f1e3a;font-weight:800;border:0;padding:13px 26px;border-radius:999px;font-size:16px;cursor:pointer;text-decoration:none;margin:14px 10px 0 0}
+  .btn.secondary{background:transparent;color:#f5c518;border:2px solid #f5c518}
+  .btn:active{transform:translateY(1px)}
+  #result{display:none;margin-top:20px;background:#0f1e3a;border:1px dashed #f5c518;border-radius:12px;padding:18px}
+  #result textarea{min-height:150px;font-size:14px}
+  #formError{display:none;color:#ff9d9d;font-weight:700;margin-top:12px}
+  #copyOk{display:none;color:#8fe3a8;font-weight:700;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #29406b;vertical-align:top}
+  th{color:#93a5c4;font-weight:700}
+  .pass{color:#8fe3a8;font-weight:700;white-space:nowrap}
+  .warn{color:#f5c518;font-weight:700;white-space:nowrap}
+  .score{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .scoreNum{font-size:52px;font-weight:800;color:#f5c518;line-height:1}
+  .sampleTag{background:#f5c518;color:#0f1e3a;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.05em}
+  details{background:#16294d;border:1px solid #29406b;border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{color:#c7d2e6;margin:10px 0 2px}
+  ul.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  ul.checks li{background:#16294d;border:1px solid #29406b;border-radius:12px;padding:14px 16px;color:#c7d2e6}
+  ul.checks b{color:#eef2f8}
+  footer{color:#93a5c4;font-size:13.5px;text-align:center;padding:34px 0 48px;line-height:1.8}
+  @media (max-width:600px){h1{font-size:30px}.btn{display:block;text-align:center;margin-right:0}.scoreNum{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">FREE MINI AUDIT · NO PASSWORD NEEDED</span>
+  <h1>Free WordPress Health Check</h1>
+  <p class="sub">Send us your website URL. We run an external check and reply with your <b>health score (0–100)</b> and the <b>top 3 issues</b> worth fixing first — in plain English, with what each fix involves.</p>
+  <p class="trust">15 years of PHP &amp; WordPress experience · External check only · Nothing is installed on your site</p>
+</header>
+
+<section>
+  <h2>What we check</h2>
+  <ul class="checks">
+    <li><b>Speed</b> — server response time (TTFB), page weight, compression and cache headers.</li>
+    <li><b>SSL / HTTPS</b> — certificate validity, forced HTTPS and mixed-content signals.</li>
+    <li><b>PHP &amp; WordPress version signals</b> — outdated PHP or WordPress fingerprints that raise risk.</li>
+    <li><b>Outdated plugins &amp; themes</b> — visible version leaks and known-risk patterns.</li>
+    <li><b>Security signals</b> — security headers, XML-RPC exposure, login page, readme/version leaks.</li>
+    <li><b>Basics that cost you leads</b> — robots.txt, sitemap, third-party scripts, homepage malware signs.</li>
+  </ul>
+  <p class="note" style="margin-top:12px">This is an outside-in check of public signals only. It is not a full malware scan and it cannot see inside your admin area — that is exactly why we never need your password.</p>
+</section>
+
+<section>
+  <div class="card featured">
+    <h2 style="margin-top:0">Get your free score + top 3 issues</h2>
+    <p class="muted">Fill in your site and email, then send the prepared message to us on Instagram. We run the check by hand and reply with your score and top 3 issues, usually within 2 business days. The full report is sent to your email.</p>
+    <form id="checkForm" novalidate>
+      <label for="siteUrl">Your website URL</label>
+      <input type="url" id="siteUrl" name="siteUrl" placeholder="https://yourwebsite.com" autocomplete="url" required>
+      <label for="email">Email for the full report</label>
+      <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+      <label for="concern">Anything specific worrying you? <span class="note">(optional — e.g. “site feels slow”, “got a security warning”)</span></label>
+      <textarea id="concern" name="concern" rows="2" placeholder="Optional"></textarea>
+      <p id="formError" role="alert"></p>
+      <button type="submit" class="btn">Prepare my free check request</button>
+    </form>
+    <div id="result">
+      <p style="margin-top:0"><b>Almost done — send this message to us:</b></p>
+      <textarea id="requestText" readonly aria-label="Your check request message"></textarea>
+      <button type="button" class="btn" id="copyBtn">Copy message</button>
+      <a class="btn secondary" href="https://www.instagram.com/hengxunwl/" target="_blank" rel="noopener">Instagram @hengxunwl — DM “CHECK”</a>
+      <p id="copyOk">Copied. Paste it into an Instagram DM to @hengxunwl and we will take it from there.</p>
+      <p class="note">Prefer email? Reply to any email from us with your website URL and we will run the same free check. No password needed, ever.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Sample report <span class="sampleTag">SAMPLE</span></h2>
+  <div class="card">
+    <div class="score">
+      <div class="scoreNum">65<span style="font-size:22px;color:#93a5c4">/100</span></div>
+      <div>
+        <b>Sample — wordpress.org</b> (public site, demo run on 2026-12-25)<br>
+        <span class="muted">Response time 1.02s TTFB · 1.14s total · Homepage 39 KB</span>
+      </div>
+    </div>
+    <p class="muted"><b>Top 3 issues in this sample:</b> (1) slow server response — enable page/object cache; (2) no cache headers for static assets; (3) missing security headers (X-Content-Type-Options, Referrer-Policy) and XML-RPC reachable.</p>
+    <table>
+      <thead><tr><th>Status</th><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td class="pass">PASS</td><td>HTTPS</td><td>Valid, forced</td></tr>
+        <tr><td class="warn">WARN</td><td>Response time (TTFB)</td><td>1.02s — cache / faster PHP recommended</td></tr>
+        <tr><td class="pass">PASS</td><td>Compression</td><td>gzip enabled</td></tr>
+        <tr><td class="warn">WARN</td><td>Cache headers</td><td>None — set browser cache expiry</td></tr>
+        <tr><td class="warn">WARN</td><td>Security headers</td><td>X-Content-Type-Options &amp; Referrer-Policy missing</td></tr>
+        <tr><td class="warn">WARN</td><td>XML-RPC endpoint</td><td>Reachable — disable if unused</td></tr>
+        <tr><td class="pass">PASS</td><td>Malware signs on homepage</td><td>None found (homepage only, not a full scan)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Sample only — your report covers your own site, with a prioritized fix list. Scores are a triage tool, not a grade: a low score means “fix these first”, not “your site is doomed”.</p>
+  </div>
+</section>
+
+<section>
+  <h2>If you want us to dig deeper</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">Free mini check</h3>
+      <div class="price">$0</div>
+      <p>Health score + top 3 issues, by email/DM. No password, no obligation. Keep the report and fix things yourself if you prefer.</p>
+    </div>
+    <div class="card featured">
+      <h3 style="margin-top:0">Human audit</h3>
+      <div class="price">$99 <span style="font-size:15px;color:#93a5c4">one-time</span></div>
+      <p>A person reviews your full results: prioritized fix list, what to ignore, and a fixed quote for the fixes. <b>The $99 is credited toward your fix project or first month of care</b> if you hire us. Delivered in 2–3 business days, paid by PayPal invoice before work starts.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">WordPress care plan</h3>
+      <div class="price">From $39<span style="font-size:15px;color:#93a5c4">/site/month</span></div>
+      <p>Monitoring, updates, backups and a monthly report. White-label available for agencies. Cancel anytime; hosting, domain and paid plugin licenses stay on your accounts.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">See all services on our shelf: <a href="https://syjmj6.github.io/ai-supermarket-shelf/" target="_blank" rel="noopener">AI Workflow Shelf</a>.</p>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <details>
+    <summary>Do you need my WordPress password?</summary>
+    <p>No — never for the free check or the $99 audit. We only look at public signals from outside your site. If you later hire us for fixes or care, access is arranged separately and you can revoke it anytime.</p>
+  </details>
+  <details>
+    <summary>What exactly do you look at?</summary>
+    <p>Public information only: response time, HTTPS/SSL, cache and compression headers, security headers, visible PHP/WordPress/plugin version signals, XML-RPC and login-page exposure, robots.txt/sitemap, third-party scripts and homepage malware signs. Nothing is installed and nothing on your site is changed.</p>
+  </details>
+  <details>
+    <summary>Will this get me to 100/100 or top Google rankings?</summary>
+    <p>We do not promise rankings, 100/100 scores, or that a site can never be hacked. The score helps you prioritize fixes that reduce risk and improve speed; search rankings depend on many factors outside any single check.</p>
+  </details>
+  <details>
+    <summary>How do I get my result, and how long does it take?</summary>
+    <p>Send the prepared message via Instagram DM “CHECK” to @hengxunwl (or reply to our email with your URL). We run the check by hand and reply with your score and top 3 issues, usually within 2 business days; the full report goes to the email you provide.</p>
+  </details>
+  <details>
+    <summary>What do you do with my email?</summary>
+    <p>We use it only to send your report and follow up on your request. We do not sell or share it, and we do not add you to a newsletter without your say-so. Want it deleted? DM us on Instagram and we will remove it.</p>
+  </details>
+  <details>
+    <summary>Is the free check really free?</summary>
+    <p>Yes. If you want the deeper human audit it is $99, and that fee is credited toward fixes or your first month of care if you hire us. If not, the free report is yours to keep and use with any developer.</p>
+  </details>
+</section>
+
+<footer>
+  Free mini audit: send your website URL only — no password needed.<br>
+  Payment by PayPal invoice before work starts. Audits in 2–3 business days.<br>
+  No promise of rankings, 100/100 scores, or never being hacked. Audits are external checks of public signals.<br>
+  Privacy: your URL and email are used only to run your check, send your report and follow up on your request. No sale or sharing of your data; ask us on Instagram DM to delete it anytime.<br>
+  Instagram: <a href="https://www.instagram.com/hengxunwl/" target="_blank" rel="noopener">@hengxunwl</a> — DM “CHECK”
+</footer>
+
+</div>
+<script>
+(function(){
+  var form=document.getElementById('checkForm');
+  var error=document.getElementById('formError');
+  var result=document.getElementById('result');
+  var text=document.getElementById('requestText');
+  var copyOk=document.getElementById('copyOk');
+  function fail(msg){error.textContent=msg;error.style.display='block';result.style.display='none';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    error.style.display='none';copyOk.style.display='none';
+    var url=document.getElementById('siteUrl').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var concern=document.getElementById('concern').value.trim();
+    if(!url){fail('Please enter your website URL.');return;}
+    if(!/^https?:\/\//i.test(url)){url='https://'+url;}
+    try{new URL(url);}catch(err){fail('That website URL does not look valid — please check it and try again.');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('Please enter a valid email so we can send the full report.');return;}
+    var lines=[
+      'CHECK — Free WordPress Health Check request',
+      'Website: '+url,
+      'Email for full report: '+email
+    ];
+    if(concern){lines.push('My concern: '+concern);}
+    lines.push('Please send my health score and top 3 issues. No password attached, as requested.');
+    text.value=lines.join('\n');
+    result.style.display='block';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    function done(){copyOk.style.display='block';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text.value).then(done,function(){text.select();document.execCommand('copy');done();});
+    }else{
+      text.select();document.execCommand('copy');done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
