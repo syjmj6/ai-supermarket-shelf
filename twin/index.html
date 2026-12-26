@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Twin Demo — Your Expertise, Answering 24/7</title>
+<meta name="description" content="Done-for-you AI twin for coaches, consultants and course creators. Trained only on your authorized content, connected to your website and WhatsApp, privately deployed.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--ink:#17202b;--muted:#5b6a7a;--line:#dfe6ee;--brand:#0f6b4f;--brand2:#0a4f3a;--bg:#f6f8f7;--card:#fff;--warn:#fff7e8}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:18px}.logo span{color:var(--brand)}
+  .lang button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+  .lang button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:14px 0 10px;max-width:760px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+  .badge{background:#e7f2ed;color:var(--brand2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(20,40,30,.06)}
+  .card h2{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .chat{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+  .chat-head{background:var(--brand);color:#fff;padding:12px 16px;font-weight:700;font-size:15px}
+  .chat-head small{display:block;font-weight:400;opacity:.88;font-size:12.5px}
+  .msgs{height:360px;overflow-y:auto;padding:14px;background:#fbfcfb;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .msg.bot{background:#eef4f1;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .src{display:block;margin-top:7px;font-size:12px;color:var(--brand2);font-weight:600}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+  .chip:hover{border-color:var(--brand);color:var(--brand2)}
+  .ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;min-width:0}
+  .btn{display:inline-block;background:var(--brand);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+  .btn:hover{background:var(--brand2)}
+  .btn.ghost{background:#fff;color:var(--brand2);border:1px solid var(--brand)}
+  .price{font-size:34px;font-weight:800;margin:8px 0 2px}
+  .price s{color:var(--muted);font-size:19px;font-weight:500}
+  ul.tick{list-style:none;margin:12px 0}
+  ul.tick li{padding:5px 0 5px 26px;position:relative;font-size:15px}
+  ul.tick li::before{content:"✓";position:absolute;left:2px;color:var(--brand);font-weight:800}
+  .note{background:var(--warn);border:1px solid #f0dfba;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .step b{color:var(--brand);font-size:13px;letter-spacing:.06em}
+  .step h3{margin:6px 0;font-size:17px}
+  .step p{color:var(--muted);font-size:14.5px}
+  .lead{margin-top:18px}
+  .lead .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  @media(max-width:560px){.lead .row{grid-template-columns:1fr}}
+  .lead input,.lead textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit}
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .cta-row .btn{flex:1;min-width:200px}
+  footer{color:var(--muted);font-size:13px;margin-top:28px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">AI <span>Twin</span> Demo</div>
+    <div class="lang">
+      <button id="btn-en" class="on" onclick="setLang('en')">English</button>
+      <button id="btn-zh" onclick="setLang('zh')">中文</button>
+    </div>
+  </header>
+
+  <h1 data-en="Your expertise, answering your audience 24/7 — in your words, from your content."
+      data-zh="你的专业经验，24 小时替你回答客户——只用你的内容，只说你的话。"></h1>
+  <p class="sub"
+     data-en="A done-for-you AI twin for coaches, consultants and course creators. We build it from content you authorize, connect it to your website and WhatsApp, and deploy it privately so your data stays yours. Try the live demo below — it runs on a real WordPress maintenance knowledge base."
+     data-zh="为教练、顾问、课程作者代搭建的 AI 分身。我们用你授权的内容训练它，接上你的网站和 WhatsApp，私有化部署，数据归你。下面是可直接试的演示，知识库来自真实的 WordPress 维护内容。"></p>
+  <div class="badges">
+    <span class="badge" data-en="Only your authorized content" data-zh="只用你授权的内容"></span>
+    <span class="badge" data-en="Answers cite their source" data-zh="每个回答标注出处"></span>
+    <span class="badge" data-en="Says “I don’t know” instead of making things up" data-zh="答不上就说不知道，不编造"></span>
+    <span class="badge" data-en="Human handoff built in" data-zh="内置转人工"></span>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2 data-en="Try it: ask the demo twin" data-zh="试一试：问演示分身"></h2>
+      <p data-en="This demo twin was trained on WordPress maintenance and security guides. Ask it something outside that — watch it decline and offer a human instead of inventing an answer. That honesty is the product."
+         data-zh="这个演示分身的知识来自 WordPress 维护与安全指南。你可以故意问它范围外的问题——它会拒绝编造，并引导转人工。这份诚实，就是产品本身。"></p>
+      <div class="chat">
+        <div class="chat-head">
+          <span data-en="Demo Twin · WordPress Care" data-zh="演示分身 · WordPress 维护"></span>
+          <small data-en="Demo knowledge base · answers cite sources · human handoff available"
+                 data-zh="演示知识库 · 回答标注出处 · 可转人工"></small>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="chips" id="chips"></div>
+        <form class="ask" id="askForm">
+          <input id="askInput" autocomplete="off"
+                 data-ph-en="Ask a question… e.g. My site was hacked, what now?"
+                 data-ph-zh="输入问题…例如：网站被黑了怎么办？">
+          <button class="btn" type="submit" data-en="Ask" data-zh="提问"></button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2 data-en="Pilot offer — first 3 clients" data-zh="试点价 — 前 3 个客户"></h2>
+      <div class="price">$299 <s>$499</s></div>
+      <p data-en="one-time setup, then $49/month maintenance"
+         data-zh="一次性搭建费，之后维护 $49/月"></p>
+      <ul class="tick">
+        <li data-en="We build it for you — you don’t learn any tool" data-zh="全程代搭建，你不用学任何工具"></li>
+        <li data-en="Trained only on content you authorize (posts, courses, transcripts, docs)" data-zh="只用你授权的内容训练（文章、课程、逐字稿、文档）"></li>
+        <li data-en="Connected to your website and WhatsApp (official API)" data-zh="接上你的网站和 WhatsApp（官方 API）"></li>
+        <li data-en="Private deployment — your content and customer data stay yours" data-zh="私有化部署——你的内容和客户数据归你"></li>
+        <li data-en="Cites sources, declines what it doesn’t know, hands off to you" data-zh="标注出处、答不上就拒绝、需要时转人工给你"></li>
+        <li data-en="Maintenance covers updates, monitoring and monthly content refresh" data-zh="维护含更新、监控和每月内容刷新"></li>
+      </ul>
+      <div class="note"
+           data-en="Honest terms: AI usage and server costs are paid by you directly to the providers (usually a few dollars a month at pilot scale) — we show you the accounts, nothing is marked up. Work starts after a $99 deposit via PayPal; balance on delivery."
+           data-zh="说清费用：AI 用量和服务器费由你直接付给服务商（试点规模通常每月几美元），账号透明、我们不加价。PayPal 先收 $99 定金开工，尾款交付时付。"></div>
+      <p><strong data-en="Free 15-minute prototype:" data-zh="免费 15 分钟原型："></strong>
+         <span data-en="send us 3 of your articles or lesson transcripts and we’ll show you your own twin answering real questions before you pay anything."
+               data-zh="把你的 3 篇文章或课程逐字稿发给我们，先让你看到自己的分身回答真实问题，再决定要不要付费。"></span></p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.instagram.com/hengxunwl/" target="_blank" rel="noopener"
+           data-en="Instagram DM “TWIN”" data-zh="Instagram 私信「TWIN」"></a>
+        <button class="btn ghost" type="button" onclick="copyInquiry()"
+                data-en="Copy inquiry text" data-zh="复制询盘内容"></button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>STEP 1</b>
+      <h3 data-en="You send content" data-zh="你给内容"></h3>
+      <p data-en="Articles, course transcripts, videos, FAQs — only what you authorize. Start with 3 pieces for the free prototype."
+         data-zh="文章、课程逐字稿、视频、常见问答——只用你授权的。免费原型先给 3 篇即可。"></p></div>
+    <div class="step"><b>STEP 2</b>
+      <h3 data-en="We build & connect" data-zh="我们搭建接入"></h3>
+      <p data-en="Private deployment, website widget and WhatsApp connection, source citations and human-handoff rules tuned with you."
+         data-zh="私有化部署，接网站挂件和 WhatsApp，调好出处标注与转人工规则。"></p></div>
+    <div class="step"><b>STEP 3</b>
+      <h3 data-en="It answers, you close" data-zh="它答疑，你成交"></h3>
+      <p data-en="Your audience gets instant answers 24/7; buying signals and hard questions are handed to you with the conversation attached."
+         data-zh="客户 24 小时即时得到回答；购买意向和难题连同对话一起转给你。"></p></div>
+  </div>
+
+  <section class="card lead" id="lead">
+    <h2 data-en="Want your own twin? Leave your details" data-zh="想要你自己的分身？留下信息"></h2>
+    <p data-en="This demo page sends nothing anywhere. Fill this in, tap “Copy inquiry”, and paste it into an Instagram DM — that’s how the conversation starts."
+       data-zh="本演示页不会把任何信息发到任何地方。填好后点「复制询盘内容」，粘贴到 Instagram 私信发给我们即可。"></p>
+    <div class="row">
+      <input id="leadName" data-ph-en="Your name" data-ph-zh="你的称呼">
+      <input id="leadContact" data-ph-en="Instagram / WhatsApp / email" data-ph-zh="Instagram / WhatsApp / 邮箱">
+    </div>
+    <textarea id="leadMsg" rows="3"
+      data-ph-en="What do you teach or consult on? Link to your content if you have one."
+      data-ph-zh="你做哪方面的教练/咨询/课程？有内容链接可以贴上。"></textarea>
+    <div class="cta-row">
+      <button class="btn" type="button" onclick="copyInquiry()" data-en="Copy inquiry text" data-zh="复制询盘内容"></button>
+      <a class="btn ghost" href="https://www.instagram.com/hengxunwl/" target="_blank" rel="noopener"
+         data-en="Open Instagram @hengxunwl" data-zh="打开 Instagram @hengxunwl"></a>
+    </div>
+  </section>
+
+  <footer data-en="Demo knowledge base: WordPress maintenance & security guides by a PHP developer with 15 years of experience. No voice cloning. No invented answers."
+          data-zh="演示知识库：15 年 PHP 开发经验沉淀的 WordPress 维护与安全指南。不克隆声音，不编造回答。"></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*KB-START*/
+var KB = [
+ {id:"hacked",
+  keys:["hacked","hack","malware","redirect","spam site","被黑","黑客","恶意","跳转到","挂马"],
+  en:"Don't panic and don't delete everything. First 30 minutes: screenshot what visitors see, put the site in maintenance mode if you can still log in, change passwords from a clean device (hosting, WordPress admin, email, FTP/database), check Users for admin accounts you don't recognise, and tell your host. Then back up files + database before cleaning anything — even a hacked backup is your undo button.",
+  zh:"先别慌，也不要乱删东西。头 30 分钟：截图保存访客看到的页面；还能登录就开维护模式；用干净设备改密码（主机、WordPress 管理员、邮箱、FTP/数据库）；检查用户列表有没有不认识的管理员；通知主机商。然后清理前先备份文件+数据库——哪怕是被黑的备份，也是你的后悔药。",
+  srcEn:"Source: Hacked WordPress Recovery Guide, Parts 1–3",
+  srcZh:"出处：《WordPress 被黑恢复指南》第 1–3 部分"},
+ {id:"maintenance",
+  keys:["maintenance","care plan","what is included","included in","维护包含","维护包括","维护套餐","月费包含"],
+  en:"Three tiers, monthly, cancel anytime. Essential $39/mo: daily checks (uptime, SSL expiry, WordPress version, malware signs), email alerts, monthly cloud backup kept 30 days, minor core updates, a one-page monthly health report and 30 minutes of small fixes. Business $69/mo adds weekly backups, plugin/theme updates with pre-update backup, security hardening checks and 1 hour of fixes. Premium $99/mo adds daily backups, speed checks and free hack cleanup twice a year. Hosting, domain and paid-plugin renewals are paid by you directly.",
+  zh:"三档按月付、随时取消。Essential $39/月：每日巡检（在线状态、SSL 到期、WP 版本、恶意迹象）、邮件告警、每月云端备份保留 30 天、核心小版本更新、一页月度健康报告、30 分钟小修。Business $69/月增加每周备份、插件/主题更新（更新前先备份）、安全加固检查、1 小时小修。Premium $99/月增加每日备份、速度检查、每年 2 次免费被黑清理。主机、域名、付费插件续费由你直接付给服务商。",
+  srcEn:"Source: WP Maintenance Service — plans & pricing",
+  srcZh:"出处：《WordPress 维护月费套餐》服务说明"},
+ {id:"slow",
+  keys:["slow","speed","loading","pagespeed","lcp","速度慢","很慢","加载慢","打开慢","测速"],
+  en:"The usual causes: no page cache, oversized uncompressed images, too many heavy plugins, render-blocking CSS/JS and third-party scripts, an old PHP version, and weak hosting. We fix in that order and prove it with a before/after report — we don't promise a PageSpeed 100 or Google rankings. Speed Fix starts at $99 for homepage + 1 key page; a standalone speed audit report is $49 and is credited toward the fix.",
+  zh:"常见原因就这几类：没开页面缓存、图片过大未压缩、插件太多太重、CSS/JS 和第三方脚本阻塞渲染、PHP 版本太旧、主机性能差。我们按这个顺序修，并用前后对比报告证明效果——不承诺 PageSpeed 满分或 Google 排名。速度优化 $99 起（首页+1 个关键页）；单独测速审计报告 $49，可抵扣优化费。",
+  srcEn:"Source: Speed Optimization Service — causes & pricing",
+  srcZh:"出处：《网站速度优化》服务说明"},
+ {id:"audit-price",
+  keys:["audit","how much","price","cost","quote","审计","多少钱","价格","报价","收费"],
+  en:"Fixed prices, no hourly meter: website health audit $99 (health score, top problems, fix list — fee credited toward follow-up work), PHP legacy-system audit $149, speed audit report $49 (credited toward optimization), maintenance from $39/month. You see a free mini report first and decide after — no password needed for the first look.",
+  zh:"固定价、不按小时计：网站健康审计 $99（健康分、主要问题、修复清单，审计费可抵后续服务）、PHP 老系统审计 $149、测速审计报告 $49（可抵优化费）、维护 $39/月起。先给你免费迷你报告，看完再决定，初看不需要你的密码。",
+  srcEn:"Source: Service shelf — audit & maintenance pricing",
+  srcZh:"出处：服务货架审计与维护定价"},
+ {id:"ssl",
+  keys:["ssl","certificate","https","expired","证书","过期"],
+  en:"An expired SSL certificate makes browsers show a scary 'not secure' warning and can kill enquiries overnight. Renew it in your hosting panel or via your certificate provider, then verify the new expiry date. On a maintenance plan we check expiry daily and alert you 14 days before it lapses, so it never surprises you.",
+  zh:"SSL 证书过期会让浏览器弹出「不安全」警告，询盘可能一夜归零。去主机面板或证书服务商处续期，续完核对新到期日。维护套餐里我们每天检查到期时间、提前 14 天告警，不会让你被过期打个措手不及。",
+  srcEn:"Source: WP Maintenance Service — daily checks & alerts",
+  srcZh:"出处：《WordPress 维护月费套餐》巡检与告警"},
+ {id:"plugin-update",
+  keys:["plugin","update","updates","插件","更新"],
+  en:"Update in this order: back up first (files + database), update plugins and theme, then check key pages. A white screen after an update is usually a plugin/theme conflict, not a hack. Remove anything you don't recognise, anything not updated in 2+ years, and any pirated 'nulled' premium plugin — those are the #1 infection source. Business maintenance ($69/mo) does this monthly for you, backup included.",
+  zh:"更新顺序：先备份（文件+数据库），再更新插件和主题，最后检查关键页面。更新后白屏通常是插件/主题冲突，不是被黑。不认识的插件、2 年以上没更新的、盗版破解插件都要删——盗版插件是第一大感染源。Business 维护（$69/月）每月替你做这件事，含更新前备份。",
+  srcEn:"Source: Hacked WordPress Recovery Guide, Part 4; Maintenance plans",
+  srcZh:"出处：《WordPress 被黑恢复指南》第 4 部分；维护套餐说明"},
+ {id:"backup",
+  keys:["backup","back up","restore","备份","恢复","还原"],
+  en:"A backup that only lives on the same server isn't a backup. Keep files + database, download a copy off-server, and label it clearly with the date. Before restoring an old backup, note what you'd lose since that date (orders, bookings, posts) — and still harden the site afterwards, or you'll be hacked again through the same hole. Maintenance plans include scheduled cloud backups (monthly on Essential, weekly on Business, daily on Premium).",
+  zh:"只存在同一台服务器上的备份不算备份。文件+数据库都要备，下载一份到服务器外，并标清日期。恢复旧备份前，先想清这段时间会丢什么（订单、预约、文章）；恢复后仍要做加固，否则会从同一个洞再被黑。维护套餐含定期云端备份（Essential 每月、Business 每周、Premium 每日）。",
+  srcEn:"Source: Hacked WordPress Recovery Guide, Part 3; Maintenance plans",
+  srcZh:"出处：《WordPress 被黑恢复指南》第 3 部分；维护套餐说明"},
+ {id:"twin-price",
+  keys:["ai twin","clone","chatbot","your twin","分身","克隆","机器人","智能客服"],
+  en:"That's exactly what this demo is showing. Pilot offer for the first 3 clients: $299 one-time setup (regular $499) + $49/month maintenance. We build it only from content you authorize, connect your website and WhatsApp, and deploy it privately. AI usage and server costs are paid by you directly to providers. Start with a free 15-minute prototype: send 3 of your articles or transcripts.",
+  zh:"你现在看的演示就是这个产品。前 3 个客户试点价：搭建 $299（原价 $499）+ 维护 $49/月。只用你授权的内容训练，接你的网站和 WhatsApp，私有化部署。AI 用量和服务器费由你直接付给服务商。可以先做免费 15 分钟原型：发我们你的 3 篇文章或逐字稿即可。",
+  srcEn:"Source: AI Twin pilot offer on this page",
+  srcZh:"出处：本页 AI 分身试点报价"},
+ {id:"prototype",
+  keys:["prototype","free trial","try it","how to start","get started","原型","试用","怎么开始","如何开始"],
+  en:"Send 3 pieces of your content (articles, lesson transcripts or FAQs) via Instagram DM 'TWIN' to @hengxunwl. We build a 15-minute prototype twin from them and show it answering real questions. If you like it, work starts after a $99 deposit via PayPal; if not, you pay nothing.",
+  zh:"通过 Instagram 私信「TWIN」到 @hengxunwl，把你的 3 篇内容（文章、课程逐字稿或常见问答）发给我们。我们做一个 15 分钟原型分身，让你看到它回答真实问题。满意再付 $99 定金（PayPal）正式开工；不满意不花钱。",
+  srcEn:"Source: AI Twin pilot offer on this page",
+  srcZh:"出处：本页 AI 分身试点报价"},
+ {id:"human",
+  keys:["human","real person","talk to","contact","call you","人工","真人","联系","找你们","客服"],
+  en:"Of course — a human takes it from here. DM 'TWIN' on Instagram (@hengxunwl), or fill in the form below and copy the inquiry text into the DM. Tell us your website URL or what you teach, and a real person replies with next steps. No password needed for a first look.",
+  zh:"没问题，转人工。Instagram 私信「TWIN」到 @hengxunwl，或填下面表单、复制询盘内容粘贴到私信。告诉我们你的网站地址或你教什么，真人会回复下一步。初看不需要你的密码。",
+  srcEn:"Source: Contact & handoff rules",
+  srcZh:"出处：联系与转人工规则"}
+];
+var FALLBACK = {
+  en:"Honestly, I don't know — that's outside the content I was trained on, and I won't invent an answer. A human can help: DM 'TWIN' on Instagram (@hengxunwl) or leave your details in the form below and copy the inquiry into the DM.",
+  zh:"说实话，这个我不知道——超出了我训练内容的范围，我不会编造答案。可以转人工：Instagram 私信「TWIN」到 @hengxunwl，或在下面表单留下信息、复制询盘内容发到私信。",
+  srcEn:"Source: none — outside the demo knowledge base (by design)",
+  srcZh:"出处：无——超出演示知识库范围（这是设计如此）"
+};
+function answerQuestion(q, lang){
+  var s = String(q||"").toLowerCase(), best=null, bestScore=0;
+  for(var i=0;i<KB.length;i++){
+    var score=0;
+    for(var j=0;j<KB[i].keys.length;j++){
+      if(s.indexOf(KB[i].keys[j].toLowerCase())!==-1) score += KB[i].keys[j].length;
+    }
+    if(score>bestScore){bestScore=score;best=KB[i];}
+  }
+  if(!best) return {id:"fallback", text:FALLBACK[lang]||FALLBACK.en, source:(lang==="zh"?FALLBACK.srcZh:FALLBACK.srcEn)};
+  return {id:best.id, text:best[lang]||best.en, source:(lang==="zh"?best.srcZh:best.srcEn)};
+}
+/*KB-END*/
+
+var lang = "en";
+var CHIPS = {
+  en:["My site was hacked — what now?","What does maintenance include?","Why is my site so slow?","How much is an audit?","My SSL certificate expired","How do I update plugins safely?","How should I back up?","I want an AI twin like this","Talk to a human"],
+  zh:["网站被黑了怎么办？","维护套餐包含什么？","网站为什么这么慢？","审计多少钱？","SSL 证书过期了","插件怎么安全更新？","应该怎么备份？","我想要一个这样的 AI 分身","转人工"]
+};
+var GREET = {
+  en:"Hi, I'm the demo twin. I answer only from a WordPress maintenance knowledge base, and I cite my source every time. Ask me about hacks, speed, backups, maintenance — or try something I shouldn't know.",
+  zh:"你好，我是演示分身。我只根据 WordPress 维护知识库回答，每次都标注出处。可以问我被黑、速度、备份、维护——也可以故意问一个我不该知道的。"
+};
+function el(id){return document.getElementById(id);}
+function addMsg(text, who, source){
+  var d=document.createElement("div"); d.className="msg "+who; d.textContent=text;
+  if(source){var s=document.createElement("span"); s.className="src"; s.textContent=source; d.appendChild(s);}
+  el("msgs").appendChild(d); el("msgs").scrollTop=el("msgs").scrollHeight;
+}
+function ask(q){
+  if(!q || !q.trim()) return;
+  addMsg(q.trim(),"me");
+  var r=answerQuestion(q,lang);
+  setTimeout(function(){addMsg(r.text,"bot",r.source);},250);
+}
+function renderChips(){
+  var box=el("chips"); box.innerHTML="";
+  CHIPS[lang].forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=c;
+    b.onclick=function(){ask(c);}; box.appendChild(b);
+  });
+}
+function setLang(l){
+  lang=l; document.documentElement.lang = (l==="zh"?"zh-CN":"en");
+  el("btn-en").classList.toggle("on",l==="en");
+  el("btn-zh").classList.toggle("on",l==="zh");
+  document.querySelectorAll("[data-en]").forEach(function(n){ n.textContent = n.getAttribute("data-"+l); });
+  document.querySelectorAll("[data-ph-en]").forEach(function(n){ n.placeholder = n.getAttribute("data-ph-"+l); });
+  el("msgs").innerHTML=""; addMsg(GREET[l],"bot");
+  renderChips();
+}
+function toast(t){var n=el("toast"); n.textContent=t; n.style.display="block"; setTimeout(function(){n.style.display="none";},2600);}
+function copyInquiry(){
+  var name=el("leadName").value.trim(), contact=el("leadContact").value.trim(), msg=el("leadMsg").value.trim();
+  var text = lang==="zh"
+    ? "你好，我想了解 AI 分身代搭建（试点 $299）。\n称呼："+(name||"（未填）")+"\n联系方式："+(contact||"（未填）")+"\n我的领域/内容："+(msg||"（未填）")+"\n想先做免费 15 分钟原型。"
+    : "Hi, I'm interested in the AI twin setup (pilot $299).\nName: "+(name||"(not given)")+"\nContact: "+(contact||"(not given)")+"\nWhat I teach / my content: "+(msg||"(not given)")+"\nI'd like the free 15-minute prototype first.";
+  function done(){toast(lang==="zh"?"已复制，粘贴到 Instagram 私信即可":"Copied — paste it into an Instagram DM");}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta);
+}
+el("askForm").addEventListener("submit",function(e){
+  e.preventDefault(); var v=el("askInput").value; el("askInput").value=""; ask(v);
+});
+setLang("en");
+</script>
+</body>
+</html>
