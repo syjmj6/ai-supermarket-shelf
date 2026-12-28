@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://syjmj6.github.io/ai-supermarket-shelf/sitemap.xml
